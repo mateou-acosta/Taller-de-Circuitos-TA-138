@@ -1,0 +1,20 @@
+\section{Análisis de los resultados}
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{l|l|l|c|c|c}
+        \textbf{Característica} & \textbf{Símbolo y unidad} & \textbf{Condiciones de prueba} & \textbf{Mín.} & \textbf{Típ.} & \textbf{Máx.} \\
+        \hline
+        Tensión de salida & $V_{o}$ [V] & $V_{in} = 9$ V & — & 4.99 & — \\
+        Regulación de línea & $\text{Reg}_{\text{linea}}$ [V] & $0$ V $< V_{in} < 10$ V & 0.067 & 4.98 & 4.99 \\
+        Regulación de carga & $V_{o}$ [V] & $V_{in} = 8$ V; $55$ mA $< I_o < 1{,}52$ A & 0.13 & 4.97 & 4.97 \\
+        Corriente máxima & $I_{\text{max}}$ [A] & $V_{in} = 8$ V; $R_L$ decreciente & — & 1.52 & — \\
+        Corriente de foldback & $I_{\text{foldback}}$ [A] & $V_{in} = 8$ V; $R_L$ decreciente & 0.222 & — & 0.723 \\
+        Eficiencia & $\eta$ [adim.] & $V_{in} = 8$ V & 0,55 & 0,6 & 0,62 \\
+        Tiempo de encendido & $t_{\text{on}}$ [$\mu$s] & $V_{in} = 9{,}5$ V& — & 360 & — \\
+        Tiempo de apagado & $t_{\text{off}}$ [ms] & $V_{in} = 9{,}5$ V & — & 4 & — \\
+    \end{tabular}
+    \caption{Síntesis de los resultados experimentales obtenidos.}
+    \label{tab:resultados-experimentales-obtenidos}
+\end{table}

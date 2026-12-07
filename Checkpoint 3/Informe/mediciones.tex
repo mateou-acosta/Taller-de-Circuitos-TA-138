@@ -1,0 +1,236 @@
+\section{Mediciones}
+
+\subsection{PCB implementado}
+
+En las fig. \eqref{fig:pcb-fisico-cara-superior} y \eqref{fig:pcb-fisico-cara-inferior} se puede ver el frente y dorso del PCB implementado fisicamente con los componentes soldados.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/frente placa.jpeg}
+    \caption{Cara superior del PCB físico.}
+    \label{fig:pcb-fisico-cara-superior}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/dorso placa.jpeg}
+    \caption{Cara inferior del PCB físico.}
+    \label{fig:pcb-fisico-cara-inferior}
+\end{figure}
+
+Debido a dos errores de diseño por la huella de los componentes, fue necesario adaptar de forma manual los terminales del transistor de paso y del circuito integrado correspondiente al lazo de corriente para asegurar el correcto funcionamiento del sistema.
+
+No obstante, dada la vulnerabilidad mecánica que presentan estas adaptaciones frente a la manipulación en el laboratorio, se contempla rehacer el PCB para las próximas entregas, evitando así posibles degradaciones en la confiabilidad operativa del circuito.
+
+\clearpage
+
+\subsection{Banco de trabajo e instrumental}
+
+Para la caracterización experimental del sistema se dispuso de dos configuraciones de banco de trabajo según el tipo de curva a reconstruir. A continuación se detalla el instrumental utilizado en cada etapa:
+
+\subsubsection*{Instrumental para mediciones de las curvas de regulación}
+Para la obtención de las curvas de regulación de línea y de carga, se empleó el siguiente equipamiento:
+\begin{itemize}
+    \item Fuente de alimentación DC: YIHUA 305D ($0\text{--}30\text{ V}$, $0\text{--}5\text{ A}$).
+    \item Multímetro digital: UNI-T UT39C+.
+    \item Reostato: Ajustable en el rango $0{,}3\,\Omega \le R_L \le 110\,\Omega$.
+\end{itemize}
+
+El banco de trabajo implementado y el instrumental utilizado para este caso se ilustra en la fig. \eqref{fig:banco-de-trabajo-implementado-regulacion}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/banco_de_trabajo_implementado_regulacion.jpg}
+    \caption{Banco de trabajo implementado para la medición de las curvas de regulación.}
+    \label{fig:banco-de-trabajo-implementado-regulacion}
+\end{figure}
+
+\clearpage
+
+\subsubsection*{Instrumental para mediciones de respuesta temporal}
+Para el de la respuesta temporal del circuito, se utilizó la siguiente instrumentación:
+\begin{itemize}
+    \item Generador de funciones: SIGLENT SDG1050.
+    \item Osciloscopio: GRATTEN GA1102CAL.
+    \item Multímetro digital: UNI-T UT39C+.
+\end{itemize}
+
+Para este caso, en la fig. \eqref{fig:banco-de-trabajo-implementado-rtas-temporales} se aprecia el banco de trabajo y la instrumentación implementada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/banco_de_trabajo_implementado_temporal.jpg}
+    \caption{Banco de trabajo implementado para la medición de las respuestas temporales.}
+    \label{fig:banco-de-trabajo-implementado-rtas-temporales}
+\end{figure}
+
+\clearpage
+
+\subsection{Mediciones Previas}
+Antes de iniciar con las mediciones fundamentales del comportamiento del circuito se realizaron una serie de mediciones previas basicas para corroborar el optimo funcionamiento del mismo.
+\begin{enumerate}
+    \item Polarizacion: se midió la corriente de polarizacion del par diferencial, es decir la corriente de salida de la FES, obteniendose: $I_{CQ6} = 1.6$\,mA. Si bien en la simulación el valor esperado era mayor, esta diferencia no compromote los analisis posteriores.
+    \item Apareamiento: para verificar la similitud entre las dos ramas del par diferencial, se midieron y compararon las corrientes que circulan por cada una de las ramas, obteniendose: $830 \,\mu$A en cada una. Lo cual muestra que no hay desaparemiento apreciable (en cuanto a corriente) entre las ramas.
+    \item Tensión de Referencia: se midió la tensión generada por el TL431 obteniendose $V_{ref} = 2.4$V, el cual es un valor extremdamente cercano al ideal.
+\end{enumerate}
+
+% ------------- Regulación de carga ---------------- % 
+
+\subsection{Regulación de línea}
+
+A fin de evaluar la regulación de línea del sistema, se alimentó el circuito mediante una fuente de alimentación continua con limitación de corriente previa para resguardar el instrumental. Se ejecutó un barrido en la tensión de entrada dentro del rango de $V_{i} = 0{,}5\text{ V}$ a $V_{i} = 10\text{ V}$, fijando un incremento de $0{,}5\text{ V}$ por paso. Para cada punto del barrido, se registró la tensión de salida ($V_{o}$) en vacío ($R_{L} \to \infty$) sobre la bornera de salida utilizando un multímetro digital.
+
+Los datos experimentales obtenidos fueron interpolados y contrastados con la respuesta devuelta por la simulación, tal como se ilustra en la fig. \eqref{fig:curva-regulacion-linea-medida-vs-simulada}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/regulacion de linea1.png}
+    \caption{Curva de regulación de línea reconstruida superpuesta a la simulada.}
+    \label{fig:curva-regulacion-linea-medida-vs-simulada}
+\end{figure}
+
+\clearpage
+
+Como se aprecia en la gráfica, existe un alto grado de concordancia entre ambas curvas. Las ligeras discrepancias observadas son atribuibles a la tolerancia de los componentes físicos empleados y a los efectos parásitos no contemplados en el modelo idealizado de simulación.
+
+Para corroborar un óptimo funcionamiento, se observa que el sistema implementado comienza a regular a partir de los $V_{i} = 6 \text{ V}$ de entrada, dando los $V_{o} = 5 \text{ V}$ en la salida.
+
+A partir de los pares de valores relevados en la zona de regulación, se calculó la regulación de línea mediante la siguiente expresión:
+\begin{equation}
+    \text{Reg}_{\text{linea}} = \frac{V_{o2} - V_{o1}}{V_{i2} - V_{i1}}
+    \label{eq:regulacion-linea}
+\end{equation}
+
+donde $V_{o1}$ y $V_{o2}$ son las tensiones de salida medidas para dos valores de tensión de entrada $V_{i1}$ y $V_{i2}$ dentro de la zona lineal de regulación. Tomando como referencia los puntos extremos del rango regulado, se obtuvo:
+\begin{equation}
+    \text{Reg}_{\text{linea}} = \frac{4{,}99\text{ V} - 4{,}97\text{ V}}{10\text{ V} - 6\text{ V}} = \frac{0{,}02\text{ V}}{4\text{ V}} = 5 \text{ mV/V}
+    \label{eq:resultado-regulacion-linea}
+\end{equation}
+
+% ------------- Regulación de carga ---------------- % 
+\subsection{Regulación de carga}
+
+Con la intención de caracterizar la regulación de carga del circuito, se fijó la tensión de la fuente de alimentación continua en $V_{i} = 8\text{ V}$, garantizando que el sistema opere adecuadamente dentro de su régimen de regulación. Sobre los bornes de salida se conectó un reostato para obtener una carga variable ($R_L$). 
+
+Para la extracción de los datos experimentales, se varió progresivamente el valor del reostato; en cada punto de medición, se registró con un multímetro digital el valor resistivo en ohmios entre sus terminales y la tensión de salida correspondiente sobre la carga. En la fig. \eqref{fig:curva-regulacion-carga-medida-vs-simulada} se muestra la reconstrucción de la tensión de salida $V_{o}$ en función de la carga $R_{L}$ contrapuesta con la curva simulada.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/reccarga1.png}
+    \caption{Curva de regulación de carga reconstruida superpuesta a la simulada.}
+    \label{fig:curva-regulacion-carga-medida-vs-simulada}
+\end{figure}
+
+\clearpage
+
+Como se observa en la fig. \eqref{fig:curva-regulacion-carga-medida-vs-simulada}, la reconstrucción de la curva característica experimental se condice fielmente con la respuesta obtenida en la simulación.
+
+Se nota que la tensión de salida es la solicitada ($V_{o} = 5 \text{ V}$) cuando la carga está entre $3 \Omega \leq R_{L} \leq 4 \Omega$
+
+A partir de los pares de valores relevados en la zona de regulación, se calculó la regulación de carga mediante la siguiente expresión:
+
+\begin{equation}
+    \text{Reg}_{\text{carga}} = \frac{V_{o1} - V_{o2}}{I_{o1} - I_{o2}}
+    \label{eq:regulacion-carga}
+\end{equation}
+
+donde $V_{o1}$ y $V_{o2}$ son las tensiones de salida medidas para dos valores de corriente de salida $I_{o1}$ e $I_{o2}$ dentro de la zona lineal de regulación. Tomando como referencia dos puntos dentro del rango regulado, se obtuvo:
+
+\begin{equation}
+    \text{Reg}_{\text{carga}} = \frac{4{,}97\text{ V} - 4{,}91\text{ V}}{1{,}36\text{ A} - 0,0497 \text{A}} = 46 \text{ m}\Omega
+    \label{eq:resultado-regulacion-carga}
+\end{equation}
+
+\subsection{Limitación de corriente por foldback}
+
+Para el trazado de esta curva característica, se procesaron los datos experimentales relevados durante el ensayo previo de regulación de carga. Disponiendo del registro de la resistencia de carga ($R_L$) y de la tensión de salida ($V_o$) para cada punto de medición, se calculó la corriente de salida ($I_o$) mediante la aplicación de la ley de Ohm ($I_o = V_{o}/R_{L}$). De esta manera, se obtuvo la respuesta de la tensión de salida $V_{o}$ en función de la corriente de salida $I_{o}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/foldback1.png}
+    \caption{Curva de limitación de corriente de foldback reconstruida superpuesta a la simulada.}
+    \label{fig:curva-limitacion-corriente-foldback-medida-vs-simulada}
+\end{figure}
+
+\clearpage
+
+Tal como se aprecia en la fig. \eqref{fig:curva-limitacion-corriente-foldback-medida-vs-simulada}, la reconstrucción experimental de la curva resulta aceptable. Las discrepancias observadas respecto del modelo simulado se atribuyen principalmente a las tolerancias de los componentes, y principalmente a la incertidumbre introducida por el instrumental de medición.
+
+A partir del relevamiento realizado, se determinó que la corriente máxima antes de que el circuito entre en régimen de protección es de $I_{\text{máx}} = \text{1,44}\text{ A}$, mientras que la corriente en condición de cortocircuito es de $I_{\text{foldback}} = \text{410}\text{ mA}$.
+
+\subsection{Eficiencia}
+
+A partir de los datos relevados durante el ensayo de regulación de carga, y manteniendo fija la tensión de entrada en $V_i = 8\text{ V}$, se registró la corriente de entrada suministrada por la fuente ($I_i$) en cada punto medido. Conociendo la tensión de salida ($V_o$) y la corriente de salida ($I_o$) obtenida para cada valor de resistencia de carga ($R_L$), se determinó la potencia de entrada ($P_{\text{in}} = V_i \cdot I_i$) y la potencia entregada a la carga ($P_{\text{out}} = V_o \cdot I_o$). Mediante el cociente $\eta = P_{\text{out}}/P_{\text{in}}$, se reconstruyó punto a punto la curva de eficiencia del sistema.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/eficiencia1.png}
+    \caption{Eficiencia en función de la corriente en la carga con $V_{i} = 8 \text{ A}$.}
+    \label{fig:eficiencia-en-funcion-de-la-corriente}
+\end{figure}
+
+Tal como se observa en la fig. \eqref{fig:eficiencia-en-funcion-de-la-corriente}, la curva reconstruida experimentalmente muestra un comportamiento similar al esperado. Los valores de eficiencia obtenidos cuando el sistema opera en el régimen estándar, se encuentran acotados dentro del rango de $\text{0,55} \le \eta \le \text{0,62}$. Estos valores, resultan plenamente congruentes con el rendimiento teórico esperado para el regulación lineal.
+
+\clearpage
+
+Para reconstruir la curva de la eficiencia en función de la tensión de entrada $V_{i}$, se dejo fijo el valor de la carga en el reostato en un valor de $R_{L} = 50 \Omega$. Se fue variando la tensión de entrada a medida que se iba midiendo con un multímetro la bornera de salida para obtener $V_{o}$. De forma análoga a la eficiencia en función de la corriente, se reemplazaron los valores obtenidos en la expresión de $\eta$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/eficiencia_tension.png}
+    \caption{Eficiencia en función de la tensión con la carga $R_{L} = 34 \Omega$.}
+    \label{fig:eficiencia-en-funcion-de-la-tension}
+\end{figure}
+
+Como se observa en la fig. \eqref{fig:eficiencia-en-funcion-de-la-tension}, la reconstrucción se condice con lo esperado. Cuando $V_{i} = 8 \text{ V}$ el valor de la eficiencia en función de la tensión de entrada es $\eta \approx 0,6$ y coincide con el valor de la eficiencia en función de la corriente de entrada.
+
+\clearpage
+
+\subsection{Tiempo de respuesta}
+
+El análisis de la respuesta dinámica del regulador ante variaciones escalón en la entrada permite determinar la velocidad de transición del sistema y su estabilidad durante los flancos de conmutación. Los tiempos de interés son el de encendido y el de apagado.
+
+\subsubsection{Tiempo de encendido}
+
+Para evaluar el tiempo de encendido ($t_{\text{on}}$), se aplicó una excitación escalón ($V_{i_{\text{pico-pico}}} = 8 \text{ V} \, \land \, V_{i_{\text{offset}}} = 4 \text{ V}}$) a la entrada del sistema con el generador de señales y se registró la evolución temporal de la tensión de salida. El intervalo se midió entre el $10\%$ y el $90\%$ del nivel de tensión final de régimen. Esto, para omitir las zonas iniciales y finales propensas a ruido, distorsión y no linealidades inherentes a la conmutación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/tiempo_respuesta_encendido.jpg}
+    \caption{Tiempo de encendido de la tensión de salida superpuesta con la tensión de entrada.}
+    \label{fig:tiempo-respuesta-encendido}
+\end{figure}
+
+Tal como se observa en la fig. \eqref{fig:tiempo-respuesta-encendido}, mediante la medición por cursores en el osciloscopio se determinó un tiempo de encendido de $t_{\text{on}} = 360\,\mu\text{s}$. Dicho resultado es esperado.
+
+\clearpage
+
+\subsubsection{Tiempo de apagado}
+
+Análogamente, para la determinación del tiempo de apagado ($t_{\text{off}}$), se registró la extinción de la tensión de salida evaluada entre el $90\%$ y el $10\%$ de su valor nominal previo al corte de la excitación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/tiempo_respuesta_apagado.jpg}
+    \caption{Tiempo de apagado de la tensión de salida superpuesta con la tensión de entrada.}
+    \label{fig:tiempo-respuesta-apagado}
+\end{figure}
+
+Como se ilustra en la fig. \eqref{fig:tiempo-respuesta-apagado}, el tiempo de apagado registrado en el instrumental fue de $t_{\text{off}} = 4\text{ ms}$. La asimetría respecto del tiempo de encendido se explica por el hecho de que el apagado no depende únicamente del lazo activo de control, sino principalmente del proceso de descarga capacitiva supeditado a la constante de tiempo RC del circuito.
+
+\clearpage
+
+\subsection{Sobrepico de tensión}
+
+Como última medición, se quitó el capacitor de carga $C_{L}$ y tal como se aprecia en la fig. \eqref{fig:sobrepico}, durante el flanco de subida se manifiesta un sobrepico de tensión (overshoot) que alcanza una amplitud pico de $V_{\text{máx}} = \text{2,4}\text{ V}$ y dura $t_{\text{sobrepico}} = 26 \, \mu \text{s}}$. Dado que no supera a los $5 \text{ V}$ de salida, no afecta al funcionamiento del circuito.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/sobrepico.jpg}
+    \caption{Sobrepico de tensión.}
+    \label{fig:sobrepico}
+\end{figure}
+
+Cuando se enciende el circuito, el error es máximo provocando que la salida del amplificador de error llegue al límite haciendo que la corriente de base del transistor de paso aumente considerablemente generando el sobrepico de corriente en la carga, y por consiguiente de tensión. Cuando el lazo de tensión comienza a actuar, el sobrepico se extingue y el sistema comienza a funcionar como corresponde.
+
+%\clearpage
