@@ -1,0 +1,27 @@
+% --------- INTRODUCCIÓN ---------
+\section{Introducción}
+
+En el presente informe se describió el diseño y verificación de un regulador lineal LDO para aplicaciones industriales. Para el desarrollo de este se empleó una topología que incluyo un transistor PNP en configuración cuasi-Darlington, un amplificador diferencial con carga activa, una tensión de referencia establecida y una realimentación por tensión. Se incorporó ademas un circuito de protección por foldback para limitar la corriente en cortocircuito. Cada decisión se justificó teóricamente y se validó mediante simulación. El esquemático se realizó en \texttt{KiCad}, verificando el cumplimiento de las especificaciones de salida.
+
+% --------- OBJETIVOS ---------
+\section{Objetivos}
+
+El objetivo general del trabajo práctico consistió en diseñar, implementar y caracterizar una fuente de tensión capaz de suministrar $5\,\text{V}$ regulados con una corriente de carga de hasta $1{,}5\,\text{A}$, operando desde una entrada de $12\,\text{V}$ a $30\,\text{V}$. Para maximizar la eficiencia, la arquitectura se dividió en dos etapas en cascada: un pre-regulador conmutado (fuente BUCK) y una etapa lineal del tipo LDO (Low Dropout).
+\vspace{4pt}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{imagenes/etapa-total-generica.jpg}
+    \caption{Diagrama en bloques conceptual del sistema a implementar.}
+    \label{fig:diagrama_bloques_tp}
+\end{figure}
+
+A lo largo de la cursada de la materia se realizaran cinco entregas denominadas checkpoints, en las cuales se presentaran los avances del proyecto. En lo que respecta al primer checkpoint, los objetivos específicos son:
+
+\begin{itemize}
+    \item Seleccionar el transistor de paso adecuado para el regulador la fuente LDO, considerando parámetros clave como la caída de tensión (dropout), la disipación de potencia y la capacidad de conducción de corriente de hasta $1{,}5\,\text{A}$.
+    \item Diseñar y simular el lazo de control de tensión para el regulador lineal, garantizando que la salida se mantuviera en $5{,}0 \pm 0{,}1\,\text{V}$ ante variaciones de la carga y de la tensión de entrada.
+    \item Diseñar y simular el lazo de control de corriente con protección por foldback, asegurando que el límite de corriente se activara en $1{,}5\,\text{A}$ y que, en condición de cortocircuito, la corriente se redujera a $400\,\text{mA}$.
+    \item Validar mediante simulaciones el cumplimiento de las especificaciones eléctricas preliminares de ambos lazos (tensión y corriente) antes de proceder con el diseño del PCB.
+    \item Elaborar el esquemático del PCB correspondiente al regulador LDO en el software \texttt{KiCad}.
+\end{itemize}

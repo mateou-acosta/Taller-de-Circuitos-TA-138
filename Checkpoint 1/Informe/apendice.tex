@@ -1,0 +1,35 @@
+% --------- APÉNDICE ---------
+\section{Apéndice}
+
+% --------- POLARIZACIÓN ---------
+\subsection{Polarización}
+En la fig. \ref{fig:polarización} se presenta el circuito para el análisis del punto de reposo. Para este analisis se considera al circuito operando en régimen normal de regulación con la protección de corriente inactiva. Bajo este estado, todos los transistores se admiten trabajando en Modo Activo Directo (MAD), a excepción del transistor del bloque de foldback, el cual permanece bloqueado por conexión (en corte). La juntura base-emisor de dicho transistor de protección se mantiene polarizada en inversa o con una tensión directa insuficiente como para poder conducir. Asimismo, se establece una corriente de carga inferior al límite de $1{,}5\,\text{A}$. Únicamente al alcanzar el umbral de $1{,}5\,\text{A}$, dicha tensión iguala el valor de encendido $V_{BE(\text{ON})}$, conmutando el transistor y limitando progresivamente la corriente de salida.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{imagenes/polarizacion.jpg}
+    \caption{Circuito de polarización}
+    \label{fig:polarización}
+\end{figure}
+
+Se calcula una corriente de polarización total para el par diferencial de $1{,}8\,\text{mA}$, distribuyéndose simétricamente $900\,\mu\text{A}$ por cada rama. Además, en el nodo que une a los emisores de los transistores que conforman el par diferencial, hay una tensión de $1,8\,\text{V}$
+
+El equilibrio del amplificador de error se alcanza únicamente cuando la tensión de salida (que duplica la muestra realimentada) se fija en los $5\,\text{V}$ de diseño. Es decir, cuando la tensión que experimenta la base del T2 es igual a la tensión de referencia aplicada a la base del T1.
+
+Por las resistencias de 100 $\Omega$ que se encuentran arriba de la CAE, la corriente que circula por cada una de ellas es la de cada rama del diferencial. La caída de tensión que experimentan estas resistencias es tan baja, que se aproxima que la tensión en los emisores de la CAE es aproximadamente $V_{\text{reg}}$
+
+Sabiendo que en el nodo de salida hay una tensión de $5\,\text{V}$, con una demanda de corriente por debajo de $1{,}5\,\text{A}$, el colector del transistor de paso toma un nivel de tensión comprendido entre $5000\,\text{mV}$ y $5225\,\text{mV}$ según el nivel de carga. Contemplando la caída $V_{BE}$ del transistor NPN del Cuasi-Darlington, la rama derecha del par diferencial experimenta excursiones de tensión de entre $5000\,\text{mV}$ y $5925 \text{mV}$.
+
+
+% --- DIRECTIVAS LTSPICE --- 
+\subsection{Directivas utilizadas en LT-Spice}
+Las directivas de SPICE utilizadas fueron las siguientes:
+
+\begin{itemize}
+    \item \texttt{.param}: establece el valor de un parámetro. En este caso se utilizó para definir el valor de la resistencia de carga $R_L$.
+    \item \texttt{.step}: realiza un barrido de un valor definido con \texttt{.param}. Se utilizó para barrer el valor de $R_L$ y así variar la corriente de salida.
+    \item \texttt{.dc}: barrido en continua de una fuente de tensión. Se utilizó para hacer un barrido de la tensión de entrada $V_{\text{reg}}$ y evaluar la regulación de línea.
+    \item \texttt{.op}: punto de operación. Calcula los valores de reposo del circuito.
+    \item \texttt{.meas DC}: guarda el valor de la simulación del barrido en continua en un punto determinado.
+    \item \texttt{.meas OP}: al igual que el anterior, guarda el valor, pero en el barrido del valor de la carga.
+\end{itemize}

@@ -1,0 +1,55 @@
+% --------- CONCEPTO ---------
+\section{Fuente de regulación de tensión}
+
+Se define a un regulador de tensión como un \textit{sistema concebido para estabilizar el valor de la tensión de salida frente a perturbaciones operativas}, tales como cambios en la tensión de alimentación de entrada o fluctuaciones en el consumo de la carga. En condiciones ideales, este comportamiento se mantendría inalterado para cualquier tensión de entrada superior a la de regulación y sin límite de corriente. Sin embargo, en aplicaciones reales resulta imprescindible incorporar protecciones que acoten los parámetros de operación a rangos seguros, previniendo daños en los componentes electrónicos.
+
+\subsection{Principio de funcionamiento de un sistema realimentado}
+
+Para lograr la estabilización precisa de una magnitud eléctrica de salida ante perturbaciones externas, la estrategia más efectiva consiste en implementar un esquema de control en lazo cerrado. En el contexto de un regulador de tensión, la topología óptima requiere tomar una muestra de la tensión presente en la carga y efectuar una comparación en serie a la entrada. En otras palabras, se \textit{muestrea tensión} a la salida para reducir la impedancia de salida y comportarse como una fuente de tensión rígida, y se \textit{suma tensión} a la entrada para aumentar la impedancia de entrada y no cargar a la referencia.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{imagenes/diagrama-bloques-realimentacion.png}
+    \caption{Diagrama de bloques funcional del regulador de tensión en lazo cerrado (MVSV).}
+    \label{fig:diagrama_bloques_MVSV}
+\end{figure}
+
+Tal como se muestra en la fig. \ref{fig:diagrama_bloques_MVSV}, la señal que ingresa al bloque amplificador corresponde a la diferencia de potencial $V_{\text{i}} = V_{\text{reg}} - V_{\text{of}}$, estableciendo así una realimentación de tipo negativa. Esta configuración atenúa la sensibilidad de la salida frente a variaciones de los componentes, lo que contribuye a la estabilización de los parámetros ante dispersiones.
+
+Asumiendo una ganancia de lazo $T = a \cdot f$ sustancialmente elevada ($T \gg 1$), la transferencia del sistema se simplifica de la siguiente forma:
+
+\begin{equation}
+	V_o = \frac{a\,V_{\text{reg}}}{1 + a \cdot f} \quad  \longrightarrow \quad V_o = \frac{V_{\text{reg}}}{f}
+	\label{eq:realimentacion}
+\end{equation}
+
+Bajo esta condición, el nivel de tensión regulado a la salida queda determinado fundamentalmente por el valor de la tensión de entrada al sistema ($V_{\text{reg}}$) y por el factor de ganancia del bloque realimentador ($f$).
+
+
+% --------- DESARROLLO ---------
+\section{Desarrollo conceptual de la fuente de regulación de tensión lineal}
+
+El sistema de regulación lineal se organiza funcionalmente alrededor de cuatro módulos constitutivos, los cuales interactúan de manera acoplada para garantizar tanto el control de tensión como la protección de potencia. Como condición impuesta por la cátedra, la tensión de salida es $V_o = 5 \text{ V}$ y la corriente máxima que se permite a la salida es $I_{\text{máx}} = 1,5 \text{ A}$.
+
+En la fig. \ref{fig:diagrama_bloques_ldo} se presenta el diagrama de bloques conceptual de la fuente de regulación de tensión lineal sobre la cual se hizo el desarrollo y análisis de diseño.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{imagenes/diagrama_bloques_ldo.png}
+    \caption{Diagrama en bloques funcional del regulador lineal.}
+    \label{fig:diagrama_bloques_ldo}
+\end{figure}
+
+\begin{itemize}
+
+    \item \underline{Transistor de paso}: Es el elemento actuador de potencia del sistema. Opera como una resistencia dinámicamente variable en serie con la carga, formando un divisor de tensión regulable. Su función consiste en absorber la diferencia entre la tensión no regulada de entrada ($V_{\text{reg}}$) y los $5\,\text{V}$ nominales de salida, ajustando su conducción para mantener la tensión constante independientemente del consumo exigido.
+
+    \item \underline{Amplificador de error}: Representa el núcleo del sistema de control. Procesa la discrepancia entre la señal proveniente de la realimentación y una tensión de referencia estable ($V_{\text{ref}}$). A partir de este desvío, genera una corriente de comando proporcional hacia la base del transistor de paso para corregir la deriva de tensión a la salida.
+
+	\item \underline{Realimentación de tensión}: Es el bloque encargado de cerrar el lazo principal de regulación siempre que el sistema opere de forma estándar. Muestrea la tensión en la carga, y la suma en la entrada del amplificador de error garantizando una retroalimentación negativa.
+
+	\item \underline{Realimentación de corriente}: Actúa como lazo de protección activo en condiciones límite (sobrecarga o cortocircuito). Monitorea de manera directa o indirecta la corriente de carga y, al superar el umbral máximo de diseño ($1{,}5\,\text{A}$), toma el control de la excitación del transistor de paso para limitar la potencia disipada y resguardar la integridad de los componentes.
+
+\end{itemize}
+
+Desde el enfoque de teoría de circuitos, el transistor de paso junto con el amplificador de error conforman la etapa de amplificación a lazo abierto. El bloque realimentador por tensión es el encargado de cerrar el lazo principal para la respuesta en régimen normal. Por su parte, el bloque realimentador por corriente es el encargado de cerrar el lazo de protección cuando la corriente que circula por la carga supera el límite establecido. De esta forma, ambos lazos operan de manera mutuamente excluyente: el lazo de tensión domina la operación estándar, mientras que el lazo de corriente toma el control únicamente al sobrepasar el umbral de seguridad.

@@ -1,0 +1,124 @@
+% --------- DISEÑO DEL CIRCUITO ---------
+\section{Diseño del circuito}
+
+En la fig. \ref{fig:circuito-diseñado} se presenta el diseño realizado teniendo en cuenta todos los parámetros y consideraciones presentadas previamente.
+
+\begin{figure}[H]'
+    \hspace*{-1.2cm}
+    \includegraphics[width=1.1\textwidth]{imagenes/circuito-implementado.jpg}
+    \caption{Equematico completo del circuito diseñado}
+    \label{fig:circuito-diseñado}
+\end{figure}
+
+
+% --------- TRANSISTOR DE PASO ---------
+\subsection{Transistor de paso}
+
+Como transistor de paso, se eligió el PNP MJE2955T \cite{mje2955t}. Dado que la corriente de control generada por el par diferencial es muy baja en comparación con la que debe circular hacia la carga, es necesario amplificarla.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{imagenes/transistor-de-paso.jpg}
+    \caption{Configuración cuasi-Darlington con transistor de paso.}
+    \label{fig:transistor-de-paso}
+\end{figure}
+
+Para lograr esto, se pueden utilizar dos configuraciones, en principio, igualmente válidas: Darlington y cuasi-Darlington con un transistor NPN BC547 \cite{bc547}, ya que ambas tienen una ganancia de corriente de la forma $\beta = \beta_7 \,\beta_8$. Sin embargo, debido a la conexión del circuito, en la configuración Darlington se necesitarían aproximadamente $1{,}4\,\text{V}$ entre sus extremos para mantener la etapa en directa, mientras que en la configuración cuasi-Darlington solo se requieren $0{,}7\,\text{V}$. Por lo tanto, el rango de tensión en el que opera el nodo de salida del par diferencial (unión de los colectores de T2 y T4) es más amplio en la segunda configuración.
+
+\begin{comment}
+En cuanto a la verificación de la elección vía hoja de datos, el transistor de paso debe estar diseñado para soportar una corriente máxima de salida de $I_{\text{max}} = 1{,}5\,\text{A}$ y poder disipar una potencia máxima de $P_{\text{max}} = I_{\text{max}} \left(V_{o_{\text{max}}} - 5\,\text{V}\right) = 37{,}5\,\text{W}$. Siguiendo el datasheet de este componente, la corriente máxima que tolera es de $5\,\text{A}$ y tiene una disipación máxima de $75\,\text{W}$. Por ende, los valores con los que se necesita que trabaje son cubiertos holgadamente, a pesar de saber que estos valores proporcionados por el fabricante corresponden a condiciones extremas.
+\end{comment}
+
+En cuanto a la verificación de la elección mediante la hoja de datos, el transistor de paso debe soportar una corriente máxima de $I_{\text{max}} = 1{,}5\,\text{A}$ y disipar una potencia máxima de $P_{\text{max}} = I_{\text{max}} \left(V_{o_{\text{max}}} - 5\text{V}\right) = 1.5\text{A} \left(9\text{V} - 5\text{V}\right) =  6\,\text{W}$. Según el datasheet del MJE2955T, la corriente máxima es de $5\,\text{A}$ pero la disipación máxima establecida con un encapsulado TO-220 es de unos $2\,\text{W}$ sin disipador, por lo cual en principio, se necesitaria incluir un disipador de calor adecuado para futuras implementaciones para cumplir con lo demandado.
+
+% --------- TENSIÓN DE REFERENCIA ---------
+\subsection{Justificación de la elección de la tensión de referencia}
+
+Dado que la tensión de salida debe ser $V_{\text{o}} = 5\,\text{V}$, para simplificar la elección de las resistencias que conforman el bloque realimentador de tensión, se propuso que la tensión de referencia sea exactamente la mitad de la tensión de salida. Es decir:
+
+\begin{equation}
+    V_{\text{ref}} = \frac{V_{\text{o}}}{2} = 2.5 \text{ V}
+\end{equation}
+
+Para alcanzar esta tensión fija a partir de la tensión de entrada al circuito, se utilizó el circuito integrado TL431 \cite{tl431}. 
+
+\begin{comment}
+Para alcanzar dicha tensión fija a partir de la tensión de entrada al circuito, se utilizó el circuito integrado TL431. El cual consiste en una referencia de tensión ajustable de tres terminales, que opera como un comparador con una referencia interna de $2{,}5\,\text{V}$. En la configuración utilizada, el TL431 se polariza con un divisor resistivo externo que fija su tensión de cátodo al valor deseado. La corriente de cátodo necesaria para su correcto funcionamiento se encuentra en el rango de $1\,\text{mA}$ a $100\,\text{mA}$, según lo especificado en su hoja de datos.
+
+La elección de $2{,}5\,\text{V}$ como valor de referencia no es arbitraria: además de ser la mitad de la tensión de salida, coincide con la referencia interna del TL431, lo que permite implementar el divisor resistivo con dos resistencias iguales, minimizando el efecto de las dispersiones y simplificando el cálculo de la ganancia del lazo de realimentación.
+\end{comment}
+
+% --------- AMPLIFICADOR DE ERROR ---------
+\subsection{Amplificador de error}
+
+En el circuito se incluyó una etapa de amplificador de error formada por un par diferencial conpuesto por dos transistores NPN  BC547. 
+
+Para polarizar esta etapa se colocó una fuente espejo de corriente (FES) formada con los mismos transistores NPN. La corriente de referencia de esta fuente se fijó mediante un resistor de $R = 1\;\text{k}\Omega$, que genera una corriente $I_{\text{ref}} = 1{,}8\,\text{mA}$. Esta corriente se copia hacia la salida de la fuente espejo ($I_{\text{out}} = I_{\text{ref}} = 1{,}8\,\text{mA}$) y luego se divide en partes iguales (suponiendo que los transistores están perfectamente apareados) entre cada uno de los transistores del par diferencial, resultando $I_{CQ1} = I_{CQ2} = 900\,\mu\text{A}$.
+
+Con la idea de mejorar el desempeño del circuito, se optó por colocar dos resistencias de igual valor ($R= 100 \Omega$) en los emisores de la FES. La resistencia de salida de la fuente espejo está dada por \\$R_{of} = r_{o9}(1 + g_{m9}\,R_{E9})$. Al incrementar este valor de resistencia, disminuye la ganancia de modo común, definida como $A_{vc} = -1 / (1 + g_m \, 2 R_{of})$. Dado que la ganancia diferencial no se ve afectada por esta modificación, el resultado neto es un aumento en la relación de rechazo de modo común (RRMC) del circuito, lo cual influye de forma positiva en el funcionamiento del circuito.
+
+Por otro lado, para obtener una buena ganancia diferencial, se empleó una fuente espejo como carga activa del par diferencial (CAE), formada por dos transistores PNP BC557 \cite{bc557}. Se agregaron dos resistencias de $R = 100\,\Omega$ en los emisores de esta carga activa con el fin de aumentar su resistencia de salida, expresada como $R_{ca} = r_{o4}(1 + g_{m4}R_{E4})$, lo cual incrementa la ganancia diferencial dada por $A_{vd} = g_m R_{ca}$. Igualmente, este valor debe mantenerse lo suficientemente bajo para que la caída de tensión sobre dichas resistencias sea despreciable frente a los niveles de polarización del circuito. Además, estos valores ayudan a mantener apareados a los transistores que forman la CAE.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{imagenes/amp-error.jpg}
+    \caption{Circuito del amplificador de error.}
+    \label{fig:amp-error}
+\end{figure}
+
+% --------- REALIMENTACION POR LAZO DE TENSIÓN ---------
+\subsection{Realimentación por lazo de tensión}
+
+Primero se debe entender que el circuito cuenta con dos tipos de realimentaciones: por lazo de tensión y por lazo de corriente. Toda la configuración debe operar de forma estándar con una corriente de salida en la carga menor a $1{,}5\,\text{A}$, siendo este el valor umbral que determina que tipo de realimentación utiliza el circuito, ya que los dos  lazos son mutuamente excluyentes. En otras palabras, mientras la corriente de salida sea menor a la máxima permitida, la realimentación es por lazo de tensión. En el momento en que la corriente de salida supera el valor establecido, la realimentación pasa a ser por lazo de corriente.
+
+Para la realimentación por lazo de tensión, una vez fijados los valores de la tensión de salida y de referencia, con el objetivo de que se cumpla la ecuación \eqref{eq:realimentacion} con los valores planteados se debe obtener el siguiente valor de ganancia para el bloque realimentador:
+
+\begin{equation}
+    5 \text{ V} = \frac{2.5 \text{ V}}{f} \to f = \frac{1}{2}
+\end{equation}
+
+Para esto, el bloque realimentador de tensión se crea en base a un divisor resistivo cuyas resistencias tienen el mismo valor. Se propuso $R=4.7 \text{ k}\Omega$ para ambas resistencias debido a que por ellas deben circular una corriente baja para no cargar al circuito. Es por eso que para esto, los valores de las resistencias deben rondar en valores de las primeras decenas de ohms.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{imagenes/bloque-realimentador.png}
+    \caption{Bloque realimentador implementado.}
+    \label{fig:bloque-realimentador}
+\end{figure}
+
+% --------- REALIMENTACION POR LAZO DE CORRIENTE ---------
+\subsection{Realimentación por lazo de corriente}
+
+Para la limitción de corriente se implementó el circuito de la fig. \ref{fig:limitacion}:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{imagenes/circuito-foldback.jpg}
+    \caption{Circuito para la limitación de corriente.}
+    \label{fig:limitacion}
+\end{figure}
+
+En dicha figura, se pueden observar algunas etiquetas de alimentación que provienen del circuito principal representando conexiones, con el objetivo de facilitar la visualización. 
+
+En el circuito se observa un amplificador operacional, donde aplicando el principio de superposición al mismo, se obtiene lo siguiente:
+\begin{equation}
+    V_{\text{opamp}} = \frac{R_{\text{F}}}{R_1}V_{R_{S}}  + \frac{R_{\text{F}}}{R_2}(0-V_{\text{REF}}) + \frac{R_{\text{F}}}{R_{3}}(0-V_{o})
+\end{equation}
+
+Se buscará que a la salida del amplificador diferencial se tengan aproximadamente 0V, por lo que se obtiene:
+
+\begin{equation}
+    0 = \frac{R_{\text{F}}}{R_1}V_{R_{S}} -  \frac{R_{\text{F}}}{R_2}V_{REF} - \frac{R_{\text{F}}}{R_3}V_{o} 
+\end{equation}
+
+Luego, se reemplaza $V_{R_{S}}$ por $I_{S} \cdot R_{s}$ y se obtiene:
+
+\begin{equation}
+    0 = \frac{R_{\text{F}}}{R_1}I_SR_S -  \frac{R_{\text{F}}}{R_2}V_{\text{REF}} - \frac{R_{\text{F}}}{R_3}V_{o} 
+\end{equation}
+
+A partir de esta expresión y de los requisitos del circuito (principalmente que la corriente de cortocircuito sea de 400 mA), se obtuvieron los valores de $R_{s}$, $R_{1}$, $R_{2}$ y $R_{3}$. Tal así que, $R_{\text{F}}$ tendrá un valor de 470 k$\Omega$, $R_{1}$, $R_{2}$ y $R_{3}$ serán de 4,3 k$\Omega$, 180 k$\Omega$ y 130 k$\Omega$ respectivamente. También se tomó en consideración que las resistencias sean de posible construcción en la realidad. El valor de $R_{s}$ se eligió cuidadosamente, ya que tiene que ser un valor bajo, de modo tal que se propuso $R_{s}=0,15 \Omega$. Como este valor es no trivial, las resistencias mas bajas que pueden obtenerse físicamente son de 0,3 $\Omega$, pero colocar un resistor de este valor podría disipar mucha potencia afectando los intereses del sistema. De esta forma, la resistencia de 0,15 $\Omega$ surge del paralelo entre dos resistencias de 0,3 $\Omega$, permitiendo obtener una $R_{s}$ baja y que la potencia disipada se reparta sobre cada resistencia que forma el paralelo en cuestión.
+
+En líneas generales, la función de este circuito es sensar la corriente que circula por $R_{s}$, cuando dicha corriente aumenta, la salida del amplificador operacional aumentará. Si la corriente alcanza el límite establecido, la tensión a la salida del amplificador será la suficiente para activar el transistor T7 que se observa a la derecha en la figura. El colector de este transistor está conectado a la base de la configuración cuasi-Darlington. De este modo, al activarse T7, la corriente de base del cuasi-Darlington disminuirá.
+
+Además de lo mencionado, en la parte inferior se coloca un transistor que cumple la función de compensar los 0,7 V de caída del transistor de salida (del circuito limitador).

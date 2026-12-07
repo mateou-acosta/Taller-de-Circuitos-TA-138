@@ -1,0 +1,113 @@
+% --------- INTRODUCCIÓN ---------
+\section{Simulación}
+
+Mediante el software LT-Spice, se implementó el circuito de la figura \ref{fig:simulacion1} con la intención de simular el circuito análitico final de la figura \ref{fig:circuito-diseñado}.
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\textwidth]{imagenes/simulacion1.png}
+        \caption{Circuito simulado en LTSpice.}
+        \label{fig:simulacion1}
+\end{figure}
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{imagenes/simulacion2.png}
+        \caption{Circuito simulado en LTSpice - Foldback.}
+        \label{fig:simulacion2}
+\end{figure}
+%\clearpage
+
+% --------- REGULACIÓN DE CARGA ---------
+\subsection{Regulación de carga}
+
+La regulación de carga es un parámetro que mide la capacidad del regulador para mantener una tensión de salida constante frente a variaciones en la corriente demandada por la carga. Desde el punto de vista circuital, este parámetro refleja la impedancia de salida equivalente en lazo cerrado del sistema.
+
+Para determinar cuantitativamente este comportamiento a partir de la respuesta en régimen estático, se emplean dos puntos de operación $(I_{o1}; V_{o1})$ e $(I_{o2}; V_{o2})$ tomados sobre la región de regulación lineal de la curva característica (antes de la activación de la protección por corriente). La regulación de carga se define mediante la expresión:
+
+\begin{equation}
+    \text{Reg}_{\text{carga}} = \frac{V_{o1} - V_{o2}}{I_{o1} - I_{o2}}
+\end{equation}
+
+Un valor reducido de $\text{Reg}_{\text{carga}}$ indica que la tensión de salida permanece prácticamente inmune ante excursiones de la corriente de salida, aproximando la respuesta del regulador a la de una fuente de tensión ideal.
+
+En la figura \ref{fig:reg_carga_decadas} se muestra cómo varía la tensión de salida en función del valor de la resistencia de carga, con el eje de las abcisas en escala logarítmica. La figura \ref{fig:reg_carga_lineal}, por su parte, presenta la misma información pero en escala lineal.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagenes/reg_carga.png}
+    \caption{Regulación de carga con aumento por décadas.}
+    \label{fig:reg_carga_decadas}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagenes/reg_carga_lineal.png}
+    \caption{Regulación de carga con aumento lineal.}
+    \label{fig:reg_carga_lineal}
+\end{figure}
+
+En ambas figuras se nota que la regulación de carga ocurre para valores bajos de \(R_{L}\), lo que justifica un funcionamiento óptimo del circuito.
+
+\clearpage
+
+% --------- REGULACIÓN DE LINEA ---------
+\subsection{Regulación de línea}
+
+La regulación de línea evalúa la capacidad del regulador para rechazar perturbaciones o fluctuaciones provenientes de la fuente de alimentación no regulada a la entrada, manteniendo la salida fija en el valor propuesto. Este parámetro evidencia el nivel de aislamiento que ofrece el circuito frente a variaciones de la tensión de entrada \(V_{\text{in}}\).
+
+El calculo cuantitativo se realizó seleccionando dos pares de puntos \((V_{\text{reg}1}; V_{o1})\) y \((V_{\text{reg}2}; V_{o2})\) dentro de la zona donde se supera el nivel de dropout mínimo. La regulación de línea se expresa formalmente como:
+
+\begin{equation}
+    \text{Reg}_{\text{línea}} = \frac{V_{o1} - V_{o2}}{V_{\text{\text{reg}1}} - V_{\text{reg}2}}
+\end{equation}
+
+Cuanto menor sea el módulo de $\text{Reg}_{\text{línea}}$, mayor será el rechazo frente a ripples de la tensión de entrada, asegurando una tensión de salida fuertemente estable.
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.70\textwidth]{imagenes/reg_linea.png}
+        \caption{Regulación de linea.}
+        \label{fig:reg_linea}
+\end{figure}
+\vspace{-6pt}
+En la fig. \eqref{fig:reg_linea} se observa como varía la tensión del nodo de salida en función de la tensión de entrada. Se nota que a $V_{\text{reg}} = 6,5 \text{ V}$ comienza a regular, y a los $V_{\text{reg}} = 7 \text{ V}$ regula perfectamente, obteniendo los $V_{o} = 5 \text{ V}$ de salida buscados. 
+\vspace{-8pt}
+
+\clearpage
+
+% --------- EFICIENCIA ---------
+\subsection{Eficiencia}
+
+Para realizar el gráfico de la eficiencia se simuló el circuito variando el valor de la carga. De este modo se obtuvo el resultado en función de la corriente de salida, obteniendo el siguiente gráfico:
+
+Para obtener el gráfico de eficiencia, se simuló el circuito variando el valor de la resistencia de carga. De esta manera se obtuvo la eficiencia en función de la corriente de salida, definida como el cociente entre la potencia entregada a la carga y la potencia total consumida desde la entrada:
+\vspace{-6pt}
+\begin{equation}
+    \eta = \frac{P_{\text{salida}}}{P_{\text{entrada}}} = \frac{V_o \cdot I_o}{V_{\text{reg}} \cdot I_{\text{entrada}}}
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\textwidth]{imagenes/eficiencia.png}
+    \caption{Eficiencia con Vin = 7V.}
+    \label{fig:eficiencia_7V}
+\end{figure}
+
+A partir de la curva de la figura se observa que se alcanza una eficiencia máxima de aproximadamente $60$\% en la zona de operación óptima del regulador.
+
+%\clearpage
+
+% --------- LIMITACIÓN POR FOLDBACK ---------
+\subsection{Limitación por Foldback}
+Como se explicó previamente, el circuito cuenta con un limitador de corriente que protege al regulador ante situaciones de sobrecarga o cortocircuito. Para simular este comportamiento, se realizó un barrido dal valor de la carga, comenzando con valores muy bajos en la misma. Luego de esto se graficó la tensión de salida en función de la corriente de salida, obteniendo la curva característica de foldback.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{imagenes/fold.png}
+    \caption{Limitación de corriente.}
+    \label{fig:foldback}
+\end{figure}
+
+En la figura \ref{fig:foldback} se observa el comportamiento típico de este tipo de protección: la corriente de salida aumenta linealmente con la carga hasta alcanzar el umbral máximo de $1{,}5\,\text{A}$. A partir de ese punto, el lazo de corriente toma el control y provoca una caída abrupta tanto de la tensión como de la corriente de salida. Cuando la salida se encuentra en cortocircuito ($V_o = 0\,\text{V}$), la corriente se estabiliza en el valor de foldback diseñado de $400\,\text{mA}$, cumpliendo así con lo establecido en los requisitos del proyecto.
+
+
+
