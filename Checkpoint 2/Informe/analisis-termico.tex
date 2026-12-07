@@ -1,0 +1,47 @@
+\section{Análisis térmico}
+
+Tal como se determinó en el primer entregable, el transistor de paso constituye el elemento de mayor disipación de potencia dentro de la fuente regulada. Durante el régimen de trabajo en donde se alcanza la máxima tensión emisor-colector y máxima corriente de carga, la potencia disipada alcanza su punto crítico, volviendo indispensable la integración de un sistema de disipación de calor que mantenga las condiciones operativas dentro de límites seguros. Esto, porque el dispositivo no puede disipar todo lo demandado por sus propios medios, ni siquiera con el encapsulado TO-220.
+
+La potencia máxima a disipar son $6 \text{ W}$ y se obtiene de $P_{\text{max}} = (V_{\text{reg}}-V_{\text{o}}) \cdot I_{\text{max}}$ donde el peor escenario para obtener $V_{\text{o}} = 5 \text{ V}$ ocurre con $V_{\text{reg}} = 9 \text{ V}$ e $I_{\text{max}} = 1,5 \text{ A}$
+
+Para dimensionar el disipador térmico requerido, se plantea el siguiente circuito térmico. Cabe destacar que cuanto menor sea la resistencia térmica global del conjunto, mayor será su capacidad para liberar el calor generado hacia el ambiente.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{imagenes/circuito-termico.png}
+    \caption{Circuito térmico equivalente.}
+    \label{fig:circ_termico}
+\end{figure}
+
+A partir de la red equivalente expuesta en la fig. \eqref{fig:circ_termico}, se observa que la resistencia térmica total juntura-ambiente ($\theta_{ja}$) se define como la suma en serie de las siguientes resistencias:
+
+\begin{equation} \label{eq:resis_termica}
+    {\theta}_{ja} = {\theta}_{jc} + {\theta}_{cs} + {\theta}_{sa}
+\end{equation}
+
+donde: 
+
+\begin{itemize}
+    \item ${\theta}_{jc}$: Resistencia térmica entre juntura y cápsula.
+    \item ${\theta}_{cs}$: Resistencia térmica entre cápsula y disipador.
+    \item ${\theta}_{sa}$: Resistencia térmica entre disipador y ambiente.
+\end{itemize}
+
+De esta manera, se eligió el disipador D-6225T. Extraídos de su hoja de datos del componente, se consideran los valores de temperatura de juntura máxima $T_j = 150\,\degree\text{C}$ y resistencia juntura-cápsula ${\theta}_{jc} = 1,67\,{\degree\text{C}}/{\text{W}}$. De manera conservadora, se fija la temperatura ambiente como la máxima que tendría trabajando en el interior de un gabinete como $T_{a} = 42^\circ\text{C}$. Asimismo, se asume ${\theta}_{cs} \approx 0\,\frac{\degree\text{C}}{\text{W}}$ considerando la baja resistencia aportada por la aplicación de pasta térmica.
+
+Con el propósito de extender la vida útil del semiconductor y prevenir un estrés térmico innecesario, se establece un margen de seguridad limitando la temperatura de juntura operativa al $70\%$ de su valor nominal ($0,7 \cdot T_j = 105 \,\degree\text{C}$).
+
+Sustituyendo estos parámetros en la ec. \eqref{eq:resis_termica}, la resistencia térmica máxima admisible para el disipador resulta:
+
+\begin{equation}
+    {\theta}_{sa} = \frac{T_j - T_a}{P_{\text{max}}} - {\theta}_{jc} - {\theta}_{cs} = \frac{105\,\degree\text{C} - 42 \,\degree\text{C}}{\SI{6}{W}} - 1,67 \,\frac{\degree\text{C}}{\text{W}} - 0\,\frac{\degree\text{C}}{\text{W}} = 8,83\,\frac{\degree\text{C}}{\text{W}}
+\end{equation}
+
+En función del requerimiento de $\theta_{sa} = 8,83\,\frac{\degree\text{C}}{\text{W}}$, se vuelve a validar la elección del disipador D-6225T, cuya resistencia térmica nominal es de $\theta_{sa} = 8,80\,\frac{\degree\text{C}}{\text{W}}$. La discrepancia respecto al cálculo teórico es muy pequeña.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/disipador.png}
+    \caption{Disipador (D-6225T) elegido para el transistor de paso}
+    \label{fig:example_image}
+\end{figure}

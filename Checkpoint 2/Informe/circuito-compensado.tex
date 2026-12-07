@@ -1,0 +1,68 @@
+\section{Circuito compensado}
+
+Con el fin de garantizar la estabilidad del sistema y eliminar el comportamiento oscilatorio, se procedió a incluir una red de compensación de frecuencia. El circuito resultante (compensando el peor caso posible) se muestra en la fig. \ref{fig:circuito-compensado}, implementado y simulado en LTSpice para verificar el correcto desempeño del lazo.
+
+\begin{figure}[H]
+    %\centering
+    \hspace*{-1.1cm}
+    \includegraphics[width=1.1\linewidth]{imagenes/circuito-final-compensado.png}
+    \caption{Circuito final compensado.}
+    \label{fig:circuito-compensado}
+\end{figure}
+
+\clearpage
+
+El capacitor de compensación $C_c$ se ubicó intencionalmente en el nodo de mayor impedancia (nodo dominante) para aprovechar el efecto Miller, creando un polo dominante a una frecuencia mas baja que atenué la ganancia de lazo antes de que los polos secundarios aporten un desfase crítico. El valor de $C_c$ se seleccionó empiricamente simulando valores para dicho capacitor, hasta que se logro llegar a un márgen de fase aceptable.
+
+\subsection{Lazo de tensión}
+En la fig. \eqref{fig:bode-lazo-tension-compensado} se presenta el diagrama de Bode de magnitud y fase para el lazo de tensión compensado.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/diagrama_bode_tension_compensado.jpg}
+    \caption{Diagrama de Bode para el lazo de tensión compensado.}
+    \label{fig:bode-lazo-tension-compensado}
+\end{figure}
+
+Se observa que el márgen de fase pasa a ser $MF = 86^\circ$ y el de ganancia $MG =8 \text{ dB}$, dando valores acordes a los estipulados para que la realimentación sea estrictamente negativa y el comportamiento del circuito estable.
+
+\clearpage
+
+\subsection{Lazo de corriente}
+En la fig. \eqref{fig:bode-lazo-corriente-compensado} se aprecia el diagrama de Bode de magnitud y fase correspondiente al lazo de corriente con la compensación incorporada.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/diagrama_bode_corriente_compensado.jpg}
+    \caption{Diagrama de Bode para el lazo de corriente compensado.}
+    \label{fig:bode-lazo-corriente-compensado}
+\end{figure}
+\vspace{-10pt}
+El márgen de fase pasa a ser $MF = 55^\circ$ y el de ganancia $MG = 8 \text{ dB}$, siendo en valores que van de acuerdo con lo necesario para garantizar la realimentación negativa y el comportamiento estable del circuito.
+%\clearpage
+
+\subsection{Respuestas transitorias del sistema compensado}
+\vspace{-6pt}
+Para verificar la efectividad de la compensación de frecuencia en el dominio del tiempo, se repitieron las simulaciones de respuesta transitoria introduciendo perturbaciones escalón en la tensión de entrada y en la referencia. Los resultados se muestran a continuación:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/respuesta_escalon_compensado.jpg}
+    \caption{Respuesta transitoria del sistema compensado ante un escalón en la entrada.}
+    \label{fig:respuesta-transitoria-escalon-entrada-comp}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/respuesta_escalon_compensado_ref.jpg}
+    \caption{Respuesta transitoria del sistema compensado ante un escalón en la referencia.}
+    \label{fig:respuesta-transitoria-escalon-referencia-comp}
+\end{figure}
+
+%\begin{figure}[H]
+%    \centering
+%    \includegraphics[width=0.8\linewidth]{}
+%    \caption{Respuesta transitoria del sistema compensado ante un escalón en la carga.}
+%    \label{fig:respuesta-transitoria-escalon-carga-comp}
+%\end{figure}
+
+A diferencia del caso sin compensar, se aprecia un comportamiento estable, habiéndose eliminado las oscilaciones y justificando que la compensación fue exitosa.

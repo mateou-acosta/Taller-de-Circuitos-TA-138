@@ -1,0 +1,69 @@
+\section{Análisis previo}
+
+\subsection{Efectos adversos de la realimentación positiva}
+
+Tal como se demostró en la entrega anterior, el sistema realimentado a diseñar muestrea tensión a la salida y es introducida nuevamente a la entrada del circuito sumando. Cuando dicha señal realimentada se suma generando una interferencia constructiva con la señal de entrada del sistema, la realimentación pasa a ser positiva.
+
+Expresando la ganancia a lazo cerrado en función de las ganancias del bloque $a$ y $f$, se obtiene:
+
+\begin{equation}
+\frac{V_{o}}{V_{\text{reg}}} = \frac{a}{1 + a \cdot f}  = \frac{a}{1 + T}
+\end{equation}
+
+\clearpage
+
+A partir de esta relación se observa que la realimentación positiva aporta los siguientes efectos indeseados:
+
+\begin{itemize}
+    \item Condición de inestabilidad: si la ganancia de lazo alcanza la unidad ($T = a \cdot f \to 1$), el término en el denominador tiende a ser cero ($1 - T \to 0$). Esto provoca la divergencia de la ganancia, perdiendo el control lineal sobre la salida.
+    \item Generación de oscilaciones: cualquier perturbación o ruido de alta frecuencia en la entrada se amplifica de forma regenerativa en cada ciclo del lazo, convirtiendo la etapa amplificadora en un oscilador no controlado.
+    \item Alta sensibilidad a dispersiones: el comportamiento dinámico del circuito se vuelve sumamente inestable y dependiente de las variaciones térmicas o tolerancias de los componentes.
+\end{itemize}
+
+\subsection{Realimentación negativa}
+
+Para lograr una respuesta estable y predecible se buscó implementar una realimentación de tipo negativa para evitar la realimentación positiva. Las ventajas de esta topología justifican su uso:
+
+\begin{itemize}
+    \item Estabilidad del lazo: al ser la ganancia de lazo estrictamente mayor a la unidad ($T = a \cdot f > 1 $), la respuesta del sistema se mantiene acotada ante variaciones de carga o tensión de entrada.
+
+    \item Independencia de los parámetros del transistor: asumiendo una ganancia en lazo abierto suficientemente elevada ($T = a \cdot f \gg 1$), la ganancia se aproxima a $ V_{o}/V_{\text{reg}} \approx \frac{1}{f}$. Esto permite que la transferencia dependa únicamente del bloque pasivo de realimentación $f$, independizando al circuito de las dispersiones de ganancia del transistor de paso y del par diferencial.
+\end{itemize}
+
+\subsection{Comportamiento inestable y criterio de estabilidad}
+
+En la práctica, las capacidades parásitas de los semiconductores y los polos propios del circuito introducen un retardo de fase dependiente de la frecuencia. Si la acumulación de desfase en la ganancia de lazo $T(jf) = a (jf)\cdot f(jf)$ alcanza los $-180^\circ$, la resta del nodo sumador se invierte y transforma la realimentación negativa en positiva.
+
+De acuerdo con el criterio de oscilación de Barkhausen, el circuito entra en oscilación inestable (y la realimentación pasa a ser positiva) si a la frecuencia de cruce $f_{\text{cruce}}$ en la cual la magnitud de la ganancia de lazo cae a la unidad ($|T(jf)| = 1 \implies 0\text{ dB}$), la fase total del lazo alcanza o supera los $-180^\circ$ ($\angle \, T(jf) \le -180^\circ$).
+
+Para cuantificar cuán lejos se encuentra el lazo de la inestabilidad, se evalúan dos métricas fundamentales en la respuesta en frecuencia:
+
+\begin{itemize}
+    \item Margen de Fase ($MF$): es la diferencia entre la fase del lazo en la frecuencia de cruce $f_{\text{cruce}}$ y los $-180^\circ$ críticos:
+    \begin{equation}
+        MF = 180^\circ + \angle \, T(jf)
+        \label{eq:mf}
+    \end{equation}
+    Se asume un valor adecuado de margen de fase para $45^ \circ < MF < 90^\circ$, donde idealmente se prefiere $MF = 60^\circ$. Que $MF$ adopte estos valores previene sobrepasos pronunciados (overshoots) y oscilaciones amortiguadas ante perturbaciones transitorias.
+    
+    \item Margen de Ganancia ($MG$): Es la atenuación (en dB) que presenta el lazo en la frecuencia $f_{-180^\circ}$ donde el desfase del lazo alcanza exactamente los $-180^\circ$:
+    \begin{equation}
+        MG = -20 \log_{10} |T(j f_{-180^\circ})|
+        \label{eq:mg}
+    \end{equation}
+    Dicho valor, indica cuánta ganancia adicional podría tolerar el lazo antes de volverse inestable. Se busca que $MG > 6\text{ dB}$.
+\end{itemize}
+
+\clearpage
+
+\subsection{Compensación en frecuencia}
+
+En las altas frecuencias, todos los nodos del circuito imponen valores de $\tau = R \cdot C$ y por ende frecuencias de corte $f_{\text{corte}}$ asociadas a dicho valor de constante de tiempo. Se dice que el nodo dominante es aquel que tenga un $\tau$ que sea al menos 10 veces mayor a todos los demás, y es ese nodo el que impone la frecuencia de corte $f_{\text{corte}}$ en la respuesta frecuencial.
+
+Es así que la compensación de frecuencia consiste en alterar arbitrariamente la respuesta en frecuencia de $T(jf)$ mediante la inserción de una red $RC$ con un capacitor de compensación $C_c$ en el nodo donde la constante de tiempo es la máxima, con los siguientes propósitos:
+
+\begin{itemize}
+    \item Dominar la respuesta dinámicamente: forzar un polo dominante a menor frecuencia para atenuar la magnitud de la ganancia ($f_{\text{compensacion}} < f_{\text{corte}}$).
+    \item Asegurar la frecuencia de cruce óptima: lograr que $|T(jf_c)| = 0\text{ dB}$ ocurra antes de que los polos secundarios aporten un desfase destructivo.
+    \item Garantizar amortiguamiento: Establecer un $MF > 45^\circ$, garantizando un tiempo de asentamiento rápido, sin oscilaciones ni sobrepicos excesivos frente a saltos escalón en la carga o en la referencia.
+\end{itemize}

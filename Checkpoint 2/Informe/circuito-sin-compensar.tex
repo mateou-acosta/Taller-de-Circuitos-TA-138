@@ -1,0 +1,102 @@
+\section{Circuito sin compensar}
+
+Al circuito de la primera entrega se le agrego un capacitor $C_{L}$ para modelar la capacidad parásita de la carga real y verificar que el lazo de tensión mantiene un margen de fase adecuado bajo distintas condiciones de operación.
+Las modificaciones realizadas se aprecian en la fig. \ref{fig:circuito-check1} y se nota que el mismo se encuentra sin compensar. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{imagenes/esquematico-v2.jpg}
+    \caption{Circuito final del checkpoint N°1 con capacitor de prueba agregado en paralelo a la carga}
+    \label{fig:circuito-check1}
+\end{figure}
+
+En el software LT-Spice se implementó dicho circuito donde se hicieron diversas simulaciones con el fin de analizar resultados no deseados, para que posteriormente permitieran llegar a un diseño óptimo para realizar compensación.
+
+\clearpage
+
+\subsection{Lazo de tensión}
+
+Para simular el lazo de tensión, se conecto entre las resistencias del bloque $f$ un generador de señal en serie con un capacitor y un inductor para poder observar como variaba el circuito en frecuencia, sin alterar la continua. Dicho procedimiento se ve asentado en la fig. \ref{fig:circuito-sin-compensar-spice-tension}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{imagenes/simu tension frec.png}
+    \caption{Circuito sin compensar para simular el lazo de tensión.}
+    \label{fig:circuito-sin-compensar-spice-tension}
+\end{figure}
+
+
+A partir de los datos brindados por la cátedra, se pudo ver que la corriente de salida varía entre $100 \text{ mA} < I_{L} < 1,5 \text{ A}$, de modo que al tener una tensión de salida $V_{\text{o}} = 5 \text{ V}$ se obtiene un valor de resistencia de carga mínima de $R_{\text{min}} = 3,3 \Omega$, y un valor máximo de $R_{\text{max}} = 50 \Omega$. Por su parte, el capacitor de carga varía entre los valores $2,2 \mu \text{F} < C_{L} < 15 \mu \text{F}$.
+
+%\clearpage
+
+Utilizando las 4 combinaciones entre los valores máximos y minimos de $R_{L}$ y $C_{L}$, se llegó a la conclusión de que el peor márgen de fase se obtenía para $R_{\text{max}}$ y $C_{\text{min}}$. En la fig. \ref{fig:bode-lazo-tension-sin-compensar} se pueden observar los diagramas de Bode de magnitud y fase para el lazo de tensión con cada una de las cuatro combinaciones posibles.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/bodes_superpuestos.jpg}
+    \caption{Diagrama de Bode para el lazo de tensión sin compensar.}
+    \label{fig:bode-lazo-tension-sin-compensar}
+\end{figure}
+\vspace{-6pt}
+Como se observa en la fig. \ref{fig:bode-lazo-tension-sin-compensar} la fase arranca en los $180^\circ$, haciendo que las ecuaciones \eqref{eq:mf} y \eqref{eq:mg} pasen a ser las siguientes para el caso analizado:
+\begin{equation*}
+    MF = 0^\circ + \angle \, T(jf) \qquad \qquad MG = -20 \log_{10} |T(j f_{0^\circ})|
+    \label{eq:mf-mg-2}
+\end{equation*}
+
+%\clearpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/diagrama_bode_50_2,2.jpg}
+    \caption{Diagrama de Bode para el lazo de tensión del peor caso sin compensar.}
+    \label{fig:bode-lazo-tension-sin-compensar-peor-caso}
+\end{figure}
+
+En la fig. \ref{fig:bode-lazo-tension-sin-compensar-peor-caso} se muestra el diagrama de Bode de magnitud y fase para el peor caso. En base a esto, se llega a que el márgen de fase es $MF = -46 ^\circ$ y el de ganancia es $MG = 4\text{ dB}$. Justificando que el sistema es inestable.
+
+
+%\clearpage
+
+\subsection{Lazo de corriente}
+
+Para simular el lazo de corriente, se conecto a la salidad del operacional una conexión que incluye: un generador de señal, un capacitor y un inductor. Esto, con el objetivo de observar como variaba el circuito en frecuencia, sin alterar la continua. Dicho procedimiento se ve asentado en la fig. \ref{fig:circuito-sin-compensar-spice-corriente}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/captura bode corriente.png}
+    \caption{Circuito sin compensar para simular el lazo de corriente.}
+    \label{fig:circuito-sin-compensar-spice-corriente}
+\end{figure}
+
+\clearpage
+
+En la fig. \ref{fig:bode-lazo-corriente-sin-compensar} se muestra el diagrama de Bode de magnitud y fase . En base a esto, se llega a que el márgen de fase es $MF = -110^\circ$ y el de ganancia es $MG =4,4 \text{ dB}$. Justificando que el sistema es inestable.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/diagrama_bode_corriente_no_compensado.jpg}
+    \caption{Diagrama de Bode para el lazo de corriente sin compensar.}
+    \label{fig:bode-lazo-corriente-sin-compensar}
+\end{figure}
+
+
+\subsection{Respuestas transitorias sin compensar}
+
+Para corroborar la inestabilidad del sistema y demostrar que efectivamente hay oscilaciones debido a la realimentación positiva, se estudió el comportamiento dinámico frente a perturbaciones de tipo escalón aplicada en la tensión de entrada y referencia. Los resultados obtenidos se muestran en las figuras \ref{fig:respuesta-transitoria-escalon-entrada} y \ref{fig:respuesta-transitoria-escalon-referencia}:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/respuesta_escalon_sin_compensar.jpg}
+    \caption{Respuesta transitoria del sistema sin compensar ante una señal del tipo escalón en la entrada.}
+    \label{fig:respuesta-transitoria-escalon-entrada}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{imagenes/respuesta_escalon_sin_compensar_ref.jpg}
+    \caption{Respuesta transitoria del sistema sin compensar ante una señal del tipo escalón en la referencia.}
+    \label{fig:respuesta-transitoria-escalon-referencia}
+\end{figure}
+
+En ambos casos se observa un comportamiento oscilatorio propio de un sistema sin compensar que sufre realimentación positiva.

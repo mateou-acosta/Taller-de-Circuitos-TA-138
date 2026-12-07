@@ -1,0 +1,17 @@
+\section{Introducción}
+
+El presente informe es la segunda de las cinco entregas que se haran a lo largo de la cursada de la materia. En el mismo, presenta el análisis de estabilidad, la compensación de frecuencia y el diseño físico (PCB y disipación térmica) para el regulador lineal LDO diseñado en el Checkpoint N°1. Se evaluó el comportamiento frecuencial de los lazos de control de tensión y corriente con el sistema sin compensar, con el fin de implementar redes de compensación que garanticen un margen de fase adecuado y prevenir oscilaciones. Asimismo, se validó el diseño mediante simulaciones transitorias en LTSpice, se realizó el ruteo del PCB en KiCad y se dimensionó el sistema de disipación térmica para el transistor de paso.
+
+\section{Objetivos}
+
+El objetivo general de esta segunda entrega consiste en garantizar la estabilidad absoluta del regulador lineal LDO ante variaciones de carga y perturbaciones transitorias, además de concretar la planificación de su implementación física mediante el diseño de PCB y el cálculo térmico.
+
+Los objetivos específicos para este segundo checkpoint son:
+
+\begin{itemize}
+    \item Analizar la respuesta en frecuencia de los lazos de tensión y corriente sin compensar, identificando las frecuencias de cruce y los márgenes de fase críticos en el peor escenario de carga.
+    \item Diseñar e implementar la red de compensación de frecuencia ($C_c$) en el nodo dominante del circuito para asegurar un margen de fase óptimo en ambos lazos de control.
+    \item Validar la estabilidad del sistema compensado en el dominio del tiempo mediante simulaciones de respuesta transitoria ante perturbaciones escalón en la tensión de entrada, la referencia y la carga.
+    \item Realizar el ruteo y diseño final de la placa de circuito impreso (PCB) en KiCad, incorporando los componentes de compensación, puntos de prueba y jumpers de medición.
+    \item Dimensionar el disipador térmico requerido para el transistor de paso mediante el modelo de resistencias térmicas equivalentes, garantizando que la temperatura de juntura permanezca dentro de límites seguros de operación.
+\end{itemize}

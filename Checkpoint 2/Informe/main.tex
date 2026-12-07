@@ -1,0 +1,125 @@
+ \documentclass[a4paper,10pt]{article} 
+ \renewcommand{\normalsize}{\fontsize{10pt}{12pt}\selectfont}
+
+% Configuración de idioma y codificación
+\usepackage[utf8]{inputenc} % Codificación UTF-8 para caracteres especiales
+\usepackage[spanish,es-tabla]{babel} % Configuración del idioma español, incluyendo tablas
+
+% Herramientas matemáticas
+\usepackage{amsmath}  % Ecuaciones matemáticas avanzadas
+\usepackage{amssymb}  % Símbolos matemáticos adicionales
+\usepackage{siunitx}  % Formato uniforme de unidades y cantidades físicas.
+\usepackage{amsfonts} % Fuentes adicionales para matemáticas
+\usepackage{gensymb}  % comandos adiconales 
+
+\usepackage{enumitem}
+
+% Imágenes y gráficos
+\usepackage{graphicx}       % Inclusión de imágenes
+\usepackage{float}          % Control de posición de figuras y tablas
+\usepackage{multicol}       % Soporte para el entorno multicols
+\usepackage{caption}        % Para personalizar los captions
+\captionsetup{font=small}   % Tamaño de fuente 
+
+% Encabezado y pies de página
+\usepackage{fancyhdr} % Personalización de encabezados y pies de página
+\usepackage{lipsum} % Para generar texto de relleno (opcional)
+
+% Tablas y colores
+\usepackage{listings}
+\usepackage{xcolor}
+
+\usepackage[table]{xcolor} % Coloreado de tablas (opcional)
+\usepackage{booktabs}   % Para líneas horizontales profesionales
+\usepackage{siunitx}    % Para unidades con formato correcto
+
+% Control de márgenes
+\usepackage[left=2.5cm, right=2.4cm, top=3.5cm, bottom=2.5cm]{geometry}
+
+% Eliminación de cortes de palabras
+\usepackage[none]{hyphenat} % Desactiva cortes de palabras
+\sloppy % Evita cortes de ecuaciones y mejora el formato general
+\setlength{\parskip}{4pt} % separación entre parrafos
+\usepackage{verbatim} % funciones extras
+
+% Configuración del encabezado
+\pagestyle{fancy}
+\fancyhf{} % Limpia encabezados y pies de página
+\fancyhead[L]{Taller de Diseño de Circuitos Electrónicos - Checkpoint N°2} % Encabezado a la izquierda
+\fancyhead[R]{2C 2026 - Grupo 5} % Encabezado a la derecha
+\fancyfoot[C]{\thepage} % Pie de página con número centrado
+
+\begin{document}
+\thispagestyle{empty} % Elimina el encabezado de la primera página
+
+% --------- ENCABEZADO ---------
+\begin{center}
+    \hspace{50pt}
+    \begin{minipage}{0.1\textwidth}
+        \centering
+        \includegraphics[width=0.6\textwidth]{imagenes/logoFIUBA.jpg}
+    \end{minipage}
+    \hspace{-80pt}
+    \begin{minipage}{0.7\textwidth}
+        \centering
+        {UNIVERSIDAD DE BUENOS AIRES}\\
+        \vspace{2mm}
+        {FACULTAD DE INGENIERÍA}
+    \end{minipage}
+\end{center}
+
+\vspace{10pt}
+
+% --------- TÍTULO ---------
+\fontsize{10pt}{13pt}\selectfont 
+\begin{center}
+    \LARGE{\underline{\textbf{Taller de Diseño de Circuitos Electrónicos [TA138]}}} \\
+\end{center}
+\begin{center}
+    \Large{\textbf{Sistema de alimenatción}}
+\end{center}
+\vspace{-24pt}
+\begin{center}
+    \Large{\textbf{para aplicaciones industriales y automotrices}}
+\end{center}
+\vspace{-16pt}
+\begin{center}
+    {\textbf{Checkpoint N°2}}
+\end{center}
+
+% --------- INTEGRANTES ---------
+\begin{center}
+    Acosta, Mateo \hspace{3cm} 109391  \\[4pt]
+    Laiz, Jose  \hspace{105pt} 105608\\[4pt]
+    Salamunich, Mirko  \hspace{66pt} 110958\\
+\end{center}
+\begin{center}
+    Grupo 5 - $2^\text{do}$ cuatrimestre de 2026
+\end{center}
+\begin{center}
+    Tutor: Salaya, Juan Guido
+\end{center}
+\clearpage
+
+% --------- CONTENIDOS ---------
+\tableofcontents % Indice
+\clearpage
+
+\input{intro-objetivos.tex}
+%\clearpage
+\input{analisis-previo.tex}
+%\clearpage
+\input{circuito-sin-compensar.tex}
+%\clearpage
+\input{circuito-compensado.tex}
+%\clearpage
+\input{PCB.tex}
+%\clearpage
+\input{analisis-termico.tex}
+%\clearpage
+
+\input{conclusiones.tex}
+\input{referencias.tex}
+%\input{apendice}
+
+\end{document}

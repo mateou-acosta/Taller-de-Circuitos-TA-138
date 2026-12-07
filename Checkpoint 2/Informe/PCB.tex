@@ -1,0 +1,37 @@
+\section{Diseño del PCB}
+
+Para la realización del circuito impreso (PCB) se utilizó el software KiCad, considerando la separación de las trazas de alta corriente respecto a las señales de control de pequeña señal, con el fin de minimizar el acoplamiento magnético y el ruido EMI sobre la etapa diferencial.
+
+En la fig. \eqref{fig:circuito-final-kicad} se presenta el esquemático completo del sistema, donde respecto de la entrega anterior se incluyeron: los componentes de compensación, jumpers y puntos de prueba (Test Points) necesarios para la etapa de medición posterior.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/esquematico_kicad.png}
+    \caption{Esquemático final del circuito para la implementación en PCB.}
+    \label{fig:circuito-final-kicad}
+\end{figure}
+
+Por otro lado, en las figuras \ref{fig:Front-PCB} y \ref{fig:Back-PCB} se aprecia la disposición de las huellas de los componentes y el ruteo de las pistas en la placa.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/Front-PCB.png}
+    \caption{Cara superior del diseño del ruteo de pistas (Layout) en el PCB.}
+    \label{fig:Front-PCB}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{imagenes/Back-PCB.png}
+    \caption{Cara inferior del diseño del ruteo de pistas (Layout) en el PCB.}
+    \label{fig:Back-PCB}
+\end{figure}
+
+Finalmente, en la fig. \eqref{fig:circuito-final-vista-3d} se muestra el modelo tridimensional simplificado de la placa terminada, lo que permite verificar la distribución física de los componentes.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{imagenes/PCB-3D.png}
+    \caption{Renderizado 3D de la placa de circuito impreso ensamblada.}
+    \label{fig:circuito-final-vista-3d}
+\end{figure}
